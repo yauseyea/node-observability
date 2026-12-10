@@ -8,7 +8,7 @@ let started = false;
  * Initializes and starts Pyroscope continuous profiling.
  * Safe to call multiple times — only the first call takes effect.
  */
-export function initProfiling(options: ProfilingConfig): void {
+export const initProfiling = (options: ProfilingConfig): void => {
   if (started) return;
   started = true;
 
@@ -31,4 +31,4 @@ export function initProfiling(options: ProfilingConfig): void {
 
   process.once('SIGTERM', shutdown);
   process.once('SIGINT', shutdown);
-}
+};

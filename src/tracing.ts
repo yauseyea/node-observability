@@ -15,7 +15,7 @@ let sdk: NodeSDK | undefined;
  * Reads the `version` field from the consuming app's package.json
  * (resolved relative to process.cwd()). Returns undefined if it can't be read.
  */
-export function readCallerPackageVersion(): string | undefined {
+export const readCallerPackageVersion = (): string | undefined => {
   try {
     const pkg = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf-8')) as {
       version?: string;
@@ -24,14 +24,14 @@ export function readCallerPackageVersion(): string | undefined {
   } catch {
     return undefined;
   }
-}
+};
 
 /**
  * Initializes the OpenTelemetry Node SDK. Must be called before any other
  * module you want auto-instrumented (http, express, pg, etc.) is imported —
  * see README for the two supported patterns.
  */
-export function initTracing(options: TracingConfig): NodeSDK {
+export const initTracing = (options: TracingConfig): NodeSDK => {
   if (sdk) return sdk;
 
   const {
@@ -66,8 +66,8 @@ export function initTracing(options: TracingConfig): NodeSDK {
   process.once('SIGINT', shutdown);
 
   return sdk;
-}
+};
 
-export function getTracingSdk(): NodeSDK | undefined {
+export const getTracingSdk = (): NodeSDK | undefined => {
   return sdk;
-}
+};

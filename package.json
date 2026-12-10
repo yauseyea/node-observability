@@ -1,6 +1,6 @@
 {
   "name": "@yauseyea/node-observability",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Shared OpenTelemetry tracing, Pyroscope profiling and Pino logging setup for Node.js services",
   "keywords": [
     "logging",
@@ -12,11 +12,11 @@
     "tracing"
   ],
   "license": "MIT",
+  "author": "Andrei Yauseyenka",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yauseyea/node-observability.git"
   },
-  "author": "Andrei Yauseyenka",
   "files": [
     "dist"
   ],
